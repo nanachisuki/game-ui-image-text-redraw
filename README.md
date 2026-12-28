@@ -6,11 +6,12 @@
 
 **把游戏 UI 里烘焙的文字，重绘得像原生一样。**
 
-一个给汉化者的像素级贴图文字重绘工作流 · Agent Skill
+一个给汉化者的像素级贴图文字重绘工作流 · Agent Skill · DSH Plugin
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-2ea44f.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB.svg?logo=python&logoColor=white)](#环境)
 [![Agent Skill](https://img.shields.io/badge/Agent%20Skill-SKILL.md-5B5BD6.svg)](SKILL.md)
+[![DSH Plugin](https://img.shields.io/badge/DSH-plugin-4F46E5.svg)](package.json)
 [![Tests](https://github.com/nanachisuki/game-ui-image-text-redraw/actions/workflows/tests.yml/badge.svg)](https://github.com/nanachisuki/game-ui-image-text-redraw/actions/workflows/tests.yml)
 
 [为什么不同](#为什么不是又一个去字脚本) · [工作流](#工作流) · [安装](#安装) · [快速开始](#快速开始) · [边界](#边界与诚实) · [English](#english)
@@ -50,6 +51,8 @@ flowchart LR
 
 ## 安装
 
+### 作为 Agent Skill
+
 ```bash
 git clone https://github.com/nanachisuki/game-ui-image-text-redraw.git \
   ~/.claude/skills/game-ui-image-text-redraw
@@ -62,6 +65,18 @@ python -m pip install -r requirements.txt
 然后在任务里直接点名：
 
 > 用 `game-ui-image-text-redraw` 处理这个设置页的贴图汉化。先分诊，再按流程量取、去字、重绘和验证。
+
+### 作为 DSH 插件
+
+仓库同时声明了 DSH bundle 清单（[`package.json`](package.json) 的 `dsh.bundle`、[`cordis.patch.yml`](cordis.patch.yml) 和 [`index.js`](index.js)）。Host 插件通过 `ctx.skills.registerProvider` 暴露同名 skill，不需要运行时 npm 依赖，也不会往你的用户 skills 目录里复制文件。
+
+在 DSH 的 **插件 → 添加插件** 中填入 `github:nanachisuki/game-ui-image-text-redraw`（或 `https://github.com/nanachisuki/game-ui-image-text-redraw`），或通过支持 CLI 的 profile 安装：
+
+```bash
+dsh plugin --profile <profile> add github:nanachisuki/game-ui-image-text-redraw
+```
+
+安装后插件列表里会显示「游戏 UI 贴图文字重绘」，会话中可直接点名 `game-ui-image-text-redraw`。如果已按上一节把同一份 skill 放进用户 skills 目录，建议二选一，避免同名副本重复。
 
 ### 环境
 
@@ -128,12 +143,19 @@ base.save("output.png")
 | 路径 | 内容 |
 | --- | --- |
 | [`SKILL.md`](SKILL.md) | Agent Skill 入口：分诊、选法、量取、重绘、编码打包与验证清单 |
+| [`package.json`](package.json) | DSH bundle 清单、版本、导出与本地化元数据入口 |
+| [`index.js`](index.js) | 零依赖 DSH Host 插件：用 `ctx.skills.registerProvider` 提供同名 skill |
+| [`cordis.patch.yml`](cordis.patch.yml) | DSH 插件插入行 |
+| [`locale/en.json`](locale/en.json) | DSH 插件英文标题与描述（中文见 [`locale/zh.json`](locale/zh.json)） |
 | [`scripts/directional_inpaint.py`](scripts/directional_inpaint.py) | 等照度方向插值去字：适用于细笔画跨连续光带/渐变 |
 | [`scripts/render_layer.py`](scripts/render_layer.py) | 超采样逐字排版、描边、字距与 alpha 合成 |
 | [`docs/assets/banner.png`](docs/assets/banner.png) | README 头图 / GitHub Social Preview 概念示意 |
+| [`docs/assets/icon.png`](docs/assets/icon.png) | DSH 插件图标与市场卡片图标（512×512，透明底） |
 | [`docs/assets/make_banner.py`](docs/assets/make_banner.py) | 头图生成脚本 |
+| [`docs/assets/make_icon.py`](docs/assets/make_icon.py) | 图标生成脚本 |
 | [`docs/launch-kit.md`](docs/launch-kit.md) | 发布文案、GitHub 元数据与传播素材 |
 | [`tests/test_helpers.py`](tests/test_helpers.py) | 两个 helper 的烟雾测试（不依赖游戏素材） |
+| [`tests/test_plugin.mjs`](tests/test_plugin.mjs) | DSH bundle 清单与插件 provider 契约测试 |
 | [`.github/workflows/tests.yml`](.github/workflows/tests.yml) | GitHub Actions 自动测试 |
 
 ## 边界与诚实
@@ -148,15 +170,18 @@ base.save("output.png")
 
 ```bash
 python -m unittest discover -s tests -v
+node --test tests/test_plugin.mjs
 ```
 
-测试只验证 helper 的基本契约（掩膜外不变、返回副本、RGBA 输出、合成不越界）；不能代替真实素材的 1:1 / 4× 目检和实机复核。
+Python 测试验证 helper 的基本契约（掩膜外不变、返回副本、RGBA 输出、合成不越界）；Node 测试验证 DSH bundle 清单、资源文件与 provider 返回的 skill 目录/正文。它们都不能代替真实素材的 1:1 / 4× 目检和实机复核。
 
 ## English
 
 **game-ui-image-text-redraw** is an Agent Skill for localization-grade replacement of text baked into game UI textures.
 
 It triages where text actually comes from, measures palette / outline / size / tracking from pixels, chooses a zone-specific removal method (lossless donor, flat fill, texture-shift clone, Poisson blending, or directional interpolation), redraws with supersampling, and insists on readback and visual verification. It works with plain PNG textures and documents KiriKiri/KAG TLG/XP3 workflows. The repo ships two small reusable helpers and is honest about what cannot be fixed by editing an image.
+
+The repository is also a zero-runtime-dependency DSH bundle. Its Host plugin registers the same skill through `ctx.skills.registerProvider`; install it from DSH with `github:nanachisuki/game-ui-image-text-redraw`.
 
 ## License
 

@@ -2,6 +2,20 @@
 
 All notable changes to this project are documented here.
 
+## [1.1.0] - 2026-12-29
+
+### Added
+
+- DSH bundle manifest (`package.json` with `dsh.bundle`) and `cordis.patch.yml` insertion row.
+- Zero-runtime-dependency Host plugin (`index.js`) that exposes the repository's `SKILL.md` through `ctx.skills.registerProvider`.
+- Localized DSH bundle metadata (`locale/en.json`, `locale/zh.json`) and a 512×512 transparent plugin icon.
+- Node contract test for the bundle manifest and skill provider; CI now runs it in a dedicated job.
+
+### Changed
+
+- `SKILL.md` metadata version bumped to `1.1.0`.
+- README now documents installation as both an Agent Skill and a DSH plugin.
+
 ## [1.0.0] - 2026-12-28
 
 ### Added

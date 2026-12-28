@@ -1,0 +1,55 @@
+{
+  "name": "dsh-skill-game-ui-image-text-redraw",
+  "version": "1.1.0",
+  "description": "DSH skill for replacing text baked into game UI textures with a pixel-measured, zone-specific redraw workflow.",
+  "type": "module",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./icon": "./docs/assets/icon.png",
+    "./package.json": "./package.json",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "icon": "./docs/assets/icon.png",
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "SKILL.md",
+    "scripts/*.py",
+    "docs",
+    "locale",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE",
+    "requirements.txt"
+  ],
+  "keywords": [
+    "dsh-plugin",
+    "dsh-skill",
+    "deepseek-harness",
+    "agent-skill",
+    "game-localization",
+    "chinese-localization",
+    "image-inpainting",
+    "opencv"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nanachisuki/game-ui-image-text-redraw.git"
+  },
+  "homepage": "https://github.com/nanachisuki/game-ui-image-text-redraw#readme",
+  "bugs": {
+    "url": "https://github.com/nanachisuki/game-ui-image-text-redraw/issues"
+  },
+  "author": "nanachisuki",
+  "license": "MIT",
+  "engines": {
+    "dsh": "^0.3.0-rc.5"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

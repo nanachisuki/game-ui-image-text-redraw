@@ -4,7 +4,7 @@ description: 汉化游戏界面时重绘烘焙在贴图/底图中的外文文字
 license: MIT
 metadata:
   author: nanachisuki
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # 游戏 UI 贴图文字重绘（汉化用）

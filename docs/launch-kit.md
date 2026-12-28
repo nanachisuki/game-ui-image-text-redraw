@@ -43,6 +43,8 @@ Agent Skill for pixel-accurate text replacement in game UI textures: triage, mea
 agent-skills
 ai-agents
 chinese-localization
+deepseek-harness
+dsh-plugin
 game-localization
 game-ui
 image-inpainting

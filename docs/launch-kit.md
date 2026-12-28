@@ -42,16 +42,17 @@ Agent Skill for pixel-accurate text replacement in game UI textures: triage, mea
 ```text
 agent-skills
 ai-agents
-game-localization
 chinese-localization
+game-localization
 game-ui
 image-inpainting
+image-processing
+kirikiri
 opencv
 pillow
-kirikiri
-kag
-xp3
 tlg
+visual-novel
+xp3
 ```
 
 **首版 Release 标题**

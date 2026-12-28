@@ -30,3 +30,17 @@ jobs:
 
       - name: Run helper smoke tests
         run: python -m unittest discover -s tests -v
+
+  plugin:
+    name: DSH plugin contract
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Run DSH bundle and provider tests
+        run: node --test tests/test_plugin.mjs

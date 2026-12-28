@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Game UI image text redraw",
+    "description": "Adds the game-ui-image-text-redraw skill for replacing text baked into game UI textures: source triage, pixel measurement, zone-specific removal, supersampled redraw and visual verification."
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "游戏 UI 贴图文字重绘",
+    "description": "添加 game-ui-image-text-redraw 技能：先分诊文字来源，逐像素量取配色、描边与字号，按底图选区去字后超采样重绘，并做回读与目检。"
+  }
+}
